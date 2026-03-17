@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spe Parcoursup</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">Parcoursup 2023-2024</p>
+        <h1>Comparer les doublettes de spécialités selon la formation visée.</h1>
+        <p class="hero-copy">
+          Sélectionnez une ou plusieurs formations, puis choisissez les spécialités à comparer.
+          L’application affiche le taux normal d’admission et classe toutes les doublettes
+          éligibles selon leur taux d’admission effectif.
+        </p>
+      </header>
+
+      <main class="layout">
+        <section class="panel controls-panel" aria-labelledby="controls-title">
+          <div class="panel-heading">
+            <p class="section-kicker">Paramètres</p>
+            <h2 id="controls-title">Sélections</h2>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="formation-search">Rechercher une formation</label>
+            <input
+              id="formation-search"
+              class="text-input"
+              type="search"
+              placeholder="Ex. Sciences po, PASS, Licence Droit..."
+            />
+          </div>
+
+          <div class="control-group">
+            <div class="label-row">
+              <label class="control-label" for="formation-select">Formations</label>
+              <span id="formation-count" class="count-badge">0 sélection</span>
+            </div>
+            <select id="formation-select" class="multi-select formation-select" multiple size="14"></select>
+            <p class="control-help">Maintenez Cmd/Ctrl pour sélectionner plusieurs formations.</p>
+          </div>
+
+          <div class="control-group">
+            <div class="label-row">
+              <span class="control-label">Spécialités</span>
+              <span id="speciality-count" class="count-badge">0 sélection</span>
+            </div>
+            <div id="speciality-grid" class="speciality-grid" role="group" aria-label="Spécialités"></div>
+            <p class="control-help">
+              Il faut sélectionner au moins deux spécialités pour calculer des doublettes.
+            </p>
+          </div>
+        </section>
+
+        <section class="panel results-panel" aria-labelledby="results-title">
+          <div class="panel-heading">
+            <p class="section-kicker">Résultats</p>
+            <h2 id="results-title">Classement des doublettes</h2>
+          </div>
+          <div id="results-summary" class="results-summary"></div>
+          <div id="results" class="results-list" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="result-card-template">
+      <details class="formation-card" open>
+        <summary class="formation-summary">
+          <div>
+            <p class="formation-name"></p>
+            <p class="formation-meta"></p>
+            <p class="formation-years"></p>
+          </div>
+          <span class="summary-pill">Afficher</span>
+        </summary>
+        <div class="pair-list-shell">
+          <div class="pair-list"></div>
+        </div>
+      </details>
+    </template>
+
+    <template id="pair-row-template">
+      <article class="pair-row">
+        <div>
+          <p class="pair-label"></p>
+          <p class="pair-volume"></p>
+          <p class="pair-warning"></p>
+        </div>
+        <div class="pair-metrics">
+          <p class="pair-rate"></p>
+          <p class="pair-advantage"></p>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
